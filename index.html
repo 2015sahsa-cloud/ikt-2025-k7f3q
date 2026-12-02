@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Выручка ИКТ-компаний 2025</title>
+<style>
+  :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#F5F6F8;color:#12161D}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+  .boot{padding:48px 16px;text-align:center;color:#667080;font-size:15px}
+</style>
+</head>
+<body>
+<div class="boot" id="boot">Загружаю дашборд…</div>
+<noscript><p class="boot">Для работы дашборда нужен включённый JavaScript.</p></noscript>
+<script>
+/* Загружает страницу дашборда (ikt-revenue.html) и данные (data-a.js, data-b.js).
+   Сам дашборд хранится в ikt-revenue.html — правьте его, этот файл трогать не нужно. */
+(async function () {
+  const boot = document.getElementById('boot');
+  const fail = (msg) => {
+    const text = 'Не удалось загрузить дашборд: ' + msg + '. Обновите страницу.';
+    if (boot && boot.isConnected) boot.textContent = text;
+    else document.body.insertAdjacentHTML('beforeend', '<p class="boot"></p>'), document.body.lastElementChild.textContent = text;
+  };
+  try {
+    const res = await fetch('ikt-revenue.html', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('код ответа ' + res.status);
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const scripts = [];
+    for (const el of [...doc.head.children, ...doc.body.children]) {
+      if (el.tagName === 'SCRIPT') { scripts.push(el); continue; }
+      if (el.tagName === 'TITLE') continue;
+      const node = document.importNode(el, true);
+      if (['STYLE', 'LINK', 'META'].includes(el.tagName)) document.head.appendChild(node);
+      else document.body.appendChild(node);
+    }
+    boot.remove();
+    const stamp = Date.now();
+    for (const s of scripts) {
+      await new Promise((ok, bad) => {
+        const n = document.createElement('script');
+        const src = s.getAttribute('src');
+        if (src) {
+          n.src = /^data-[ab]\.js$/.test(src) ? src + '?v=' + stamp : src;
+          n.onload = ok;
+          n.onerror = () => bad(new Error('не загрузился файл ' + src));
+          document.body.appendChild(n);
+        } else {
+          n.textContent = s.textContent;
+          document.body.appendChild(n);
+          ok();
+        }
+      });
+    }
+  } catch (e) {
+    fail(e.message);
+  }
+})();
+</script>
+</body>
+</html>

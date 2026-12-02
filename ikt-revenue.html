@@ -1,0 +1,648 @@
+<title>Выручка ИКТ-компаний 2025</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: одна колонка сверху вниз — фильтры, главное, 4 цифры, мост роста, кто растёт быстрее, направления, крупные и малые, кто двигает рынок, справочник, качество данных */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --soft:#EDF0F3; --ink:#12161D; --ink-2:#4A5260; --muted:#667080; --line:#E3E6EA;
+  --accent:#17617D; --accent-2:#B9D3DD; --up:#16935C; --down:#CF424A; --warn:#A9640A;
+  --g1:#0F3D52; --g2:#2C7391; --g3:#62A2B8; --g4:#A6CBD8; --g5:#D8E7EC;
+  --t1:#FFFFFF; --t2:#FFFFFF; --t3:#0F2A36; --t4:#0F2A36; --t5:#0F2A36;
+  --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1015; --surface:#151A21; --soft:#1E242D; --ink:#E9ECF1; --ink-2:#B4BBC6; --muted:#838B99; --line:#272E38;
+  --accent:#62B7D3; --accent-2:#2B4C59; --up:#43CC8B; --down:#FF6E74; --warn:#F0B252;
+  --g1:#A8DDEE; --g2:#6DB9D3; --g3:#3E8CA8; --g4:#2A6276; --g5:#213F4B;
+  --t1:#0D1015; --t2:#0D1015; --t3:#FFFFFF; --t4:#FFFFFF; --t5:#E9ECF1;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1015; --surface:#151A21; --soft:#1E242D; --ink:#E9ECF1; --ink-2:#B4BBC6; --muted:#838B99; --line:#272E38;
+  --accent:#62B7D3; --accent-2:#2B4C59; --up:#43CC8B; --down:#FF6E74; --warn:#F0B252;
+  --g1:#A8DDEE; --g2:#6DB9D3; --g3:#3E8CA8; --g4:#2A6276; --g5:#213F4B;
+  --t1:#0D1015; --t2:#0D1015; --t3:#FFFFFF; --t4:#FFFFFF; --t5:#E9ECF1;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.tn{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 72px;display:flex;flex-direction:column;gap:20px}
+header .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;letter-spacing:-.025em;margin:10px 0 0;font-weight:700;text-wrap:balance}
+
+/* фильтры */
+.fbar{position:relative;z-index:30;scroll-margin-top:16px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px -16px rgba(0,0,0,.25)}
+.fbody{display:flex;flex-direction:column;gap:10px}
+.frow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.fl{font-size:12px;color:var(--muted);font-weight:600;min-width:118px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;white-space:nowrap}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+select,input[type=search]{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:14px;min-width:0}
+input[type=search]{flex:1 1 220px;max-width:300px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--accent)}
+.btn{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn[disabled]{opacity:.4;cursor:default}
+.sum{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px}
+.sum b{color:var(--ink)}
+.sum .hint{color:var(--muted);font-size:12.5px;margin-left:auto}
+.tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 10px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:500;color:var(--ink)}
+.tag button{border:0;background:transparent;width:20px;height:20px;border-radius:50%;color:var(--muted);font-size:15px;line-height:1}
+.tag button:hover{color:var(--ink);background:var(--surface)}
+.toggle{display:none}
+@media (max-width:720px){.fbar{position:static}.toggle{display:inline-flex;align-items:center}.fbody{display:none}.fbar.open .fbody{display:flex}.fl{min-width:0;width:100%}input[type=search]{max-width:none}.sum .hint{margin-left:0}}
+
+/* главное и цифры */
+.lead{display:flex;flex-direction:column;gap:14px;font-size:clamp(16px,1.8vw,18px);color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.lead .k{margin:0}
+.lead p{margin:0;text-wrap:pretty;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;max-width:78ch}
+.lead .ic{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.lead .ic svg{width:19px;height:19px}
+.lead b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v{font-size:clamp(28px,3.4vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
+.kpi .s{font-size:13px;color:var(--ink-2)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* карточки */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:560px){.card{padding:20px 16px}}
+.card h2{margin:0;font-size:clamp(19px,2.4vw,23px);line-height:1.3;letter-spacing:-.015em;font-weight:650;text-wrap:balance}
+.card .sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+.k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.empty{color:var(--muted);padding:6px 0}
+.callout{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink-2)}
+.callout b{color:var(--ink)}
+.key{display:flex;gap:6px 18px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.key i.dot{border-radius:50%;width:10px;height:10px;background:var(--ink)}
+.sec-t{font-size:14px;font-weight:600;margin:0 0 8px}
+.sec-t span{font-weight:400;color:var(--muted)}
+
+/* мост */
+.wf{--gap:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);align-items:end}
+.wf .cn{position:absolute;left:88%;width:calc(24% + var(--gap));border-top:1.5px dashed var(--muted);opacity:.55;z-index:1}
+.wf .col{border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;border-radius:10px;text-align:center;min-width:0}
+.wf .col[data-t]:hover .bar{filter:brightness(1.1)}
+.wf .col.dim{opacity:.35}
+.wf .plot{position:relative;height:230px;border-bottom:1px solid var(--line)}
+.wf .bar{position:absolute;left:12%;right:12%;border-radius:6px;transition:bottom .35s,height .35s}
+.wf .lab{position:absolute;left:0;right:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wf .nm{font-size:13px;color:var(--ink-2);line-height:1.3;min-height:34px}
+.wf .nm small{display:block;color:var(--muted);font-size:12px}
+.wf .col[aria-pressed="true"] .nm{color:var(--ink);font-weight:600}
+@media (max-width:560px){.wf{--gap:4px}.wf .lab{font-size:12px}.wf .nm{font-size:11.5px}.wf .plot{height:190px}}
+
+/* строки с полосами */
+.hb{display:flex;flex-direction:column;gap:4px}
+.hr{display:grid;grid-template-columns:minmax(130px,230px) minmax(0,1fr);gap:6px 16px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:8px 10px;margin-inline:-10px;transition:background .15s,opacity .15s}
+button.hr:hover{background:var(--soft)}
+.hr[aria-pressed="true"]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.hr.dim{opacity:.38}
+@media (max-width:560px){.hr{grid-template-columns:1fr}}
+.hr .nm{font-weight:600;font-size:14.5px;line-height:1.25;min-width:0}
+.hr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.track{display:flex;align-items:center;gap:10px;min-width:0}
+.fill{height:22px;border-radius:6px;background:var(--accent);flex:none;min-width:3px;transition:width .35s}
+.val{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val b{font-weight:700}
+.val span{color:var(--muted);margin-left:6px}
+
+/* расходящиеся полосы */
+.dv{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;min-width:0}
+.dv .ax{position:relative;height:30px}
+.dv .ax::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--muted);opacity:.6}
+.dv .b{position:absolute;top:6px;height:18px;border-radius:4px;transition:all .35s}
+.dv .b.thin{top:11px;height:8px;opacity:.9}
+.dv .dot{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);transition:left .35s}
+.dv .cap{position:absolute;top:6px;font-size:12px;color:var(--muted);line-height:18px}
+.dv .vv{font-size:13px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
+.dv .vv b{font-size:14px}
+.dv .vv small{display:block;color:var(--muted)}
+.scale{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;font-size:11.5px;color:var(--muted)}
+.scale div{display:flex;justify-content:space-between}
+
+/* концентрация */
+.stk{display:flex;flex-direction:column;gap:16px}
+.stk-row .lb{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:7px}
+.stk-row .lb span{color:var(--muted);font-weight:400}
+.stk-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;gap:2px}
+.seg{border:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;white-space:nowrap;transition:opacity .15s,flex-grow .35s}
+.seg:hover{filter:brightness(1.08)}
+.seg.dim{opacity:.3}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.lg{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:30px;padding:0 12px 0 8px;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;border-radius:3px}
+.lg:hover{border-color:var(--muted)}
+.lg[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--ink)}
+.lg.dim{opacity:.45}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:720px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.step i{display:block;height:6px;border-radius:99px;background:var(--accent)}
+.step span{font-size:12.5px;color:var(--ink-2);line-height:1.35}
+.step b{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.step b small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+
+/* списки компаний */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.top{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 8px;margin-inline:-8px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;width:calc(100% + 16px);border-radius:0}
+.tr:first-child{border-top:0}
+.tr:hover{background:var(--soft);border-radius:10px}
+.tr .r{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.tr .n{font-weight:600;font-size:14.5px;line-height:1.3;min-width:0}
+.tr .n small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.tr .bar{grid-column:2/-1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.tr .bar span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s}
+.tr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.tr .v b{font-weight:700}
+.chg{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:6px}
+.chg.up{background:color-mix(in srgb,var(--up) 13%,transparent)}
+.chg.down{background:color-mix(in srgb,var(--down) 13%,transparent)}
+.chg.na{color:var(--muted);background:var(--soft)}
+.flag{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;padding:0 6px;border-radius:5px;vertical-align:1px}
+.flag.risk{color:var(--down);background:color-mix(in srgb,var(--down) 12%,transparent)}
+.flag.chk{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.flag.dorm{color:var(--muted);background:var(--soft)}
+.okl{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:12px}
+.ok{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;border:0;background:transparent;text-align:left;padding:7px 8px;margin-inline:-8px;border-radius:8px}
+.ok:hover{background:var(--soft)}
+.ok[aria-pressed="true"]{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.ok.dim{opacity:.4}
+.ok .nm{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ok .nm code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted);margin-right:6px}
+.ok .vl{font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok .vl small{font-weight:400;color:var(--muted);margin-left:4px}
+.ok .t{grid-column:1/-1;height:5px;border-radius:99px;background:var(--soft);overflow:hidden}
+.ok .t span{display:block;height:100%;background:var(--accent);border-radius:99px}
+details.card{gap:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary h2::after{content:" ▾";color:var(--muted);font-weight:400}
+details[open] summary h2::after{content:" ▴"}
+.lst{margin-top:12px}
+.more{margin-top:12px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;width:100%}
+.more:hover{border-color:var(--muted)}
+.dq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.dq{grid-template-columns:1fr}}
+.dq div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink-2)}
+.dq b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+footer{font-size:13px;color:var(--muted);line-height:1.6}
+footer p{margin:0 0 6px}
+.theme{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:20}
+#tip{position:fixed;z-index:70;max-width:290px;padding:9px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+/* карточка компании */
+.scrim{position:fixed;inset:0;background:rgba(8,10,14,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);border-radius:18px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mh h3{margin:4px 0 0;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.x{border:1px solid var(--line);background:var(--surface);width:36px;height:36px;border-radius:10px;font-size:19px;flex:none}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.facts div{background:var(--surface);padding:10px 12px;min-width:0}
+.facts dt{font-size:12px;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.yr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums;margin-top:8px}
+.yr .t{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.yr .t span{display:block;height:100%;border-radius:4px}
+/* липкая мини-панель: разделы и итог выборки */
+.mini{position:fixed;left:0;right:0;top:0;z-index:35;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 6px 20px -14px rgba(0,0,0,.3)}
+.mini.show{transform:none}
+.mini-in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px;display:flex;align-items:center;gap:12px}
+.mini nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
+.mini nav::-webkit-scrollbar{display:none}
+.mini nav a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;padding:9px 11px;border-radius:9px}
+.mini nav a:hover{background:var(--soft);color:var(--ink)}
+.mini nav a.on{background:var(--soft);color:var(--ink);font-weight:600}
+.mini .ms{font-size:13px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini .ms b{color:var(--ink)}
+@media (max-width:860px){.mini .ms{display:none}}
+section[id],details[id]{scroll-margin-top:76px}
+/* сенсорные экраны: цели не меньше 44 px */
+@media (pointer:coarse){
+  .chip,.lg{height:44px}
+  .btn,select,input[type=search]{height:44px}
+  .tag{height:32px}.tag button{width:30px;height:30px}
+  .chk input{width:22px;height:22px}
+  .mini nav a{padding:12px}
+}
+/* шапка и переключатель стиля */
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px}
+.hctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.skin{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px}
+.skin button{border:0;background:transparent;border-radius:9px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.skin button:hover{color:var(--ink)}
+.skin button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (pointer:coarse){.skin button{min-height:44px}}
+
+/* ===== Стиль «Финтех»: тёмный, моноширинные цифры, неоновый рост ===== */
+:root[data-skin="fintech"]{
+  --bg:#0A0F19; --surface:#121A28; --soft:#1A2436; --ink:#E6EDF7; --ink-2:#A6B4CA; --muted:#7D8DA6; --line:#213049;
+  --accent:#5AA9FF; --accent-2:#2B3D5C; --up:#3DDC97; --down:#FF5C7A; --warn:#FFC15E;
+  --g1:#7CC0FF; --g2:#4C93E6; --g3:#346FB8; --g4:#274F82; --g5:#1D3557;
+  --t1:#0A0F19; --t2:#0A0F19; --t3:#EAF2FF; --t4:#EAF2FF; --t5:#C9D6EA;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+[data-skin="fintech"] h1{font-weight:600;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em}
+[data-skin="fintech"] header .eyebrow,[data-skin="fintech"] .k{color:var(--up);letter-spacing:.1em}
+[data-skin="fintech"] .card,[data-skin="fintech"] .kpi,[data-skin="fintech"] .lead,[data-skin="fintech"] .fbar{border-radius:14px;border-color:var(--line)}
+[data-skin="fintech"] .kpi{background:linear-gradient(180deg,var(--soft),var(--surface))}
+[data-skin="fintech"] .kpi .v,[data-skin="fintech"] .val,[data-skin="fintech"] .wf .lab,[data-skin="fintech"] .step b,[data-skin="fintech"] .dv .vv,
+[data-skin="fintech"] .tr .v,[data-skin="fintech"] .tr .r,[data-skin="fintech"] .ms,[data-skin="fintech"] .seg,[data-skin="fintech"] .chg,
+[data-skin="fintech"] .ok .vl,[data-skin="fintech"] .facts dd,[data-skin="fintech"] .yr b,[data-skin="fintech"] .sum b{font-family:var(--mono);letter-spacing:-.01em}
+[data-skin="fintech"] .kpi .v{font-weight:500}
+[data-skin="fintech"] .chip,[data-skin="fintech"] .lg{background:var(--soft);border-color:transparent;color:var(--ink-2)}
+[data-skin="fintech"] .chip:hover,[data-skin="fintech"] .lg:hover{border-color:var(--line);color:var(--ink)}
+[data-skin="fintech"] .chip[aria-pressed="true"]{background:var(--up);border-color:var(--up);color:#0A0F19;font-weight:600}
+[data-skin="fintech"] .lg[aria-pressed="true"]{border-color:var(--up);box-shadow:inset 0 0 0 1px var(--up);color:var(--ink)}
+[data-skin="fintech"] .skin button[aria-pressed="true"]{background:var(--up);color:#0A0F19;box-shadow:none}
+[data-skin="fintech"] select,[data-skin="fintech"] input[type=search],[data-skin="fintech"] .btn{background:var(--soft);border-color:var(--line)}
+[data-skin="fintech"] .hr[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--up)}
+[data-skin="fintech"] .lead .ic{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up)}
+[data-skin="fintech"] .callout{background:var(--soft);border:1px solid var(--line)}
+[data-skin="fintech"] .wf .bar,[data-skin="fintech"] .fill,[data-skin="fintech"] .stk-bar{border-radius:4px}
+[data-skin="fintech"] .up{color:var(--up)} [data-skin="fintech"] .down{color:var(--down)}
+[data-skin="fintech"] #tip{background:#E6EDF7;color:#0A0F19}
+[data-skin="fintech"] .scrim{background:rgba(2,5,10,.7)}
+[data-skin="fintech"] .modal{background:var(--surface);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="page">
+  <header class="hd">
+    <div>
+      <div class="eyebrow">ИКТ-компании · итоги 2025 года</div>
+      <h1>Выручка ИКТ-компаний в 2025 году</h1>
+    </div>
+    <div class="hctl">
+      <div class="skin" role="group" aria-label="Стиль оформления">
+        <button type="button" data-skin="classic" aria-pressed="true">Классический</button>
+        <button type="button" data-skin="fintech" aria-pressed="false">Финтех</button>
+      </div>
+      <button class="btn" id="theme" type="button">Тёмная тема</button>
+    </div>
+  </header>
+
+  <section class="fbar" id="fbar" aria-label="Фильтры">
+    <button class="btn toggle" id="ftoggle" type="button" aria-expanded="false" aria-controls="fbody">Фильтры</button>
+    <div class="fbody" id="fbody">
+      <div class="frow"><span class="fl">Направление</span><div class="chips" id="f-d" role="group" aria-label="Направление"></div></div>
+      <div class="frow"><span class="fl">Размер в 2025 году</span><div class="chips" id="f-g" role="group" aria-label="Размер по выручке 2025"></div></div>
+      <div class="frow"><span class="fl">Ещё</span>
+        <select id="f-s" aria-label="Статус"><option value="all">Любой статус</option><option value="active">Только действующие</option><option value="risk">В ликвидации, исключении и др.</option></select>
+        <input id="f-q" type="search" placeholder="Поиск: название или ИНН" aria-label="Поиск компании" autocomplete="off">
+        <label class="chk"><input type="checkbox" id="f-dorm">Скрыть компании без деятельности</label>
+        <button class="btn" id="f-reset" type="button">Сбросить</button>
+      </div>
+    </div>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <div class="lead" id="lead"></div>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card" id="growth">
+    <div><div class="k">Откуда рост</div><h2 id="h-wf"></h2><p class="sub">Как выручка 2024 года превратилась в выручку 2025, млрд ₽ · нажмите на столбец, чтобы оставить только эти компании</p></div>
+    <div class="wf" id="wf"></div>
+  </section>
+
+  <section class="card" id="size">
+    <div><div class="k">Кто растёт быстрее</div><h2 id="h-sz"></h2><p class="sub">Изменение выручки к 2024 году по размеру компании в 2024 году · только компании с выручкой в оба года</p></div>
+    <div class="key"><span><i class="dot"></i>Типичная компания (медиана)</span><span><i style="background:var(--accent-2)"></i>Вся группа вместе</span></div>
+    <div class="hb" id="sz"></div>
+    <div class="callout" id="sz-c"></div>
+  </section>
+
+  <section class="card" id="dirs">
+    <div><div class="k">Направления</div><h2 id="h-dir"></h2><p class="sub">Выручка 2025 года · нажмите на направление, чтобы выбрать его и увидеть состав по видам деятельности</p></div>
+    <div class="hb" id="dir"></div>
+    <div id="okv"></div>
+  </section>
+
+  <section class="card" id="change">
+    <div><div class="k">Как изменились направления</div><h2 id="h-dch"></h2><p class="sub">Изменение выручки к 2024 году · только компании с выручкой в оба года</p></div>
+    <div class="key"><span><i style="background:var(--up)"></i>Рост выручки направления</span><span><i style="background:var(--down)"></i>Снижение</span><span><i class="dot"></i>Типичная компания</span></div>
+    <div class="hb" id="dch"></div>
+  </section>
+
+  <section class="card" id="conc">
+    <div><div class="k">Крупные и малые</div><h2 id="h-con"></h2><p class="sub">Пять групп по выручке 2025 года: сколько в них компаний и сколько они зарабатывают · нажмите на группу, чтобы выбрать её</p></div>
+    <div class="stk" id="con"></div>
+    <div class="legend" id="con-lg" role="group" aria-label="Группы по размеру"></div>
+    <div id="ladder"></div>
+    <div class="callout" id="con-c"></div>
+  </section>
+
+  <section class="card" id="movers">
+    <div><div class="k">Кто двигает рынок</div><h2 id="h-mv"></h2><p class="sub">Изменение выручки к 2024 году в рублях · нажмите на компанию, чтобы открыть карточку</p></div>
+    <div class="cols" id="mv"></div>
+  </section>
+
+  <details class="card" id="all">
+    <summary><div class="k">Справочник</div><h2 id="h-all">Все компании</h2><p class="sub">С учётом фильтров, по убыванию выручки · нажмите на компанию, чтобы открыть карточку</p></summary>
+    <div class="top lst" id="lst"></div>
+    <button class="more" id="more" type="button">Показать ещё</button>
+  </details>
+
+  <section class="card" id="quality">
+    <div><div class="k">Качество данных</div><h2>Что учесть при чтении цифр</h2></div>
+    <div class="dq" id="dq"></div>
+  </section>
+
+  <footer>
+    <p>Источник: реестр ИКТ-компаний, 1 945 организаций; в расчёт вошли 1 274 компании с выручкой за 2025 год.</p>
+    <p>Группы по выручке: I — больше 1 млрд ₽, II — 100 млн – 1 млрд, III — 50–100 млн, IV — 10–50 млн, V — меньше 10 млн. Медиана — значение, ниже которого находится половина компаний; в отличие от средней её не искажают несколько очень крупных игроков. «Сопоставимая база» — компании с выручкой и в 2024, и в 2025 году.</p>
+  </footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div class="mini" id="mini" aria-hidden="true"><div class="mini-in">
+  <nav aria-label="Разделы страницы">
+    <a href="#growth">Откуда рост</a><a href="#size">Кто растёт</a><a href="#dirs">Направления</a><a href="#change">Изменения</a><a href="#conc">Крупные и малые</a><a href="#movers">Лидеры</a><a href="#all">Компании</a><a href="#quality">Данные</a>
+  </nav>
+  <span class="ms" id="ms"></span>
+  <button class="btn" id="mini-f" type="button">Фильтры<span id="mini-n"></span></button>
+</div></div>
+<div class="scrim" id="scrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t"></div></div>
+
+<script src="data-a.js"></script>
+<script src="data-b.js"></script>
+<script>
+(function(){
+'use strict';
+const DIRS=['ИТ-отрасль','Торговля ИКТ-товарами','Прочие ИТ-услуги','Телекоммуникации','Производство ИКТ'];
+const DSH=['ИТ-отрасль','Торговля','Прочие ИТ-услуги','Телеком','Производство'];
+const DDESC=['разработка ПО, ИТ-консалтинг, обработка данных','оптовая торговля компьютерами, ПО и электроникой','ремонт компьютеров и оборудования, издание ПО','проводная и беспроводная связь','электроника, компьютеры, оборудование связи'];
+const STAT=['Действующая','Процесс исключения','Стадия ликвидации','Процесс банкротства','Процесс реорганизации'];
+const FORMS=['ООО','АО','ЗАО','АНО','ПК',''];
+const GROUPS=['I','II','III','IV','V'];
+const GL={I:'больше 1 млрд ₽',II:'100 млн – 1 млрд ₽',III:'50–100 млн ₽',IV:'10–50 млн ₽',V:'меньше 10 млн ₽'};
+const GS={I:'> 1 млрд',II:'100 млн – 1 млрд',III:'50–100 млн',IV:'10–50 млн',V:'< 10 млн'};
+const OKN={'62.01':'Разработка ПО','62.02':'ИТ-консалтинг','62.03':'Управление ИТ-оборудованием','62.09':'Прочие ИТ-услуги','62.0':'Разработка ПО и консалтинг','63.11':'Обработка данных и хостинг','63.12':'Веб-порталы','63.1':'Обработка данных и веб-порталы','46.51':'Опт: компьютеры и ПО','46.52':'Опт: электроника и связь','61.10':'Проводная связь','61.1':'Проводная связь','61.20':'Беспроводная связь','61.30':'Спутниковая связь','61.90':'Прочая связь','26.11':'Электронные компоненты','26.12':'Печатные платы','26.20':'Компьютеры и периферия','26.30':'Оборудование связи','26.40':'Бытовая электроника','26.80':'Магнитные и оптические носители','95.11':'Ремонт компьютеров','95.12':'Ремонт оборудования связи','95.1':'Ремонт компьютеров и связи','58.21':'Издание компьютерных игр','58.29':'Издание ПО'};
+const TRN={up:'выросли',down:'снизились',flat:'без изменений',new:'нет данных за 2024'};
+const SMALL=new Set(['И','В','НА','ПО','ДЛЯ','С','ОТ','К','ИЗ']);
+const COMMON=new Set(['ДОМ','МИР','ВЕБ','ТЕХ','ЛАБ','ПРО','НЕТ','ГЕО','ЭКО','ТОП','ТИМ','АРТ','МАЙ','ВЕК','РИД','ОКА','РУС','ЭРА']);
+const tc=s=>s.replace(/[A-Za-zА-Яа-яЁё0-9]+/g,(w,off)=>/\d/.test(w)?w:(off>0&&SMALL.has(w))?w.toLowerCase():(w.length<=3&&!COMMON.has(w))?w:w[0]+w.slice(1).toLowerCase());
+const grp=v=>v>1e6?'I':v>=1e5?'II':v>=5e4?'III':v>=1e4?'IV':'V';
+const DORM=100; // тыс ₽ — меньше 100 тыс ₽ в год считаем «без деятельности»
+
+const ALL=(String(window.RAW_A||'')+'~'+String(window.RAW_B||'')).split('~').filter(Boolean).map((l,id)=>{const p=l.split('|');const r24=p[6]===''?null:+p[6];const r25=+p[7];const has=r24>0;const dp=has?(r25-r24)/r24*100:null;const n=tc(p[0]);
+  const o={id,n,f:FORMS[+p[1]]||'',key:(p[0]+' '+n+' '+p[2]).toLowerCase(),inn:p[2],ok:p[3],oc:p[3].split('.').slice(0,2).join('.'),d:+p[4],s:+p[5],r24,r25,g:grp(r25),g24:has?grp(r24):null,dp,dv:has?r25-r24:null,t:!has?'new':dp>0?'up':dp<0?'down':'flat'};
+  o.dorm=r25<DORM;o.odd=has&&(dp>500||dp<-95);return o;}).sort((a,b)=>b.r25-a.r25);
+ALL.forEach((o,i)=>o.rk=i+1);
+const BYID=new Map(ALL.map(o=>[o.id,o]));
+const DTOT=DIRS.map((_,i)=>ALL.filter(o=>o.d===i).reduce((s,o)=>s+o.r25,0));
+const DRK=new Map();DIRS.forEach((_,i)=>ALL.filter(o=>o.d===i).forEach((o,k)=>DRK.set(o.id,k+1)));
+const DCN=DIRS.map((_,i)=>ALL.filter(o=>o.d===i).length);
+
+const F0=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}),F1=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1}),F2=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const S=a=>a.reduce((s,o)=>s+o.r25,0),S24=a=>a.reduce((s,o)=>s+(o.r24||0),0);
+const Q=(arr,p)=>{if(!arr.length)return null;const a=arr.slice().sort((x,y)=>x-y);const i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};
+const money=v=>Math.abs(v)>=1e6?[F2.format(v/1e6),'млрд ₽']:Math.abs(v)>=1e3?[F1.format(v/1e3),'млн ₽']:[F0.format(v),'тыс ₽'];
+const mt=v=>v==null?'—':money(v).join(' ');
+const bn=v=>F1.format(v/1e6),mn=v=>v==null?'—':F1.format(v/1e3);
+const pc=v=>(v>0&&v<1?F1.format(v):F0.format(v))+'%';
+const sgn=v=>v==null?'—':(v>=0?'+':'−')+(Math.abs(v)>=100?F0.format(Math.abs(v)):F1.format(Math.abs(v)))+'%';
+const smt=v=>(v>=0?'+':'−')+mt(Math.abs(v));
+function chg(v){if(v==null)return'<span class="chg na">нет 2024</span>';return`<span class="chg ${v>=0?'up':'down'}">${sgn(v)}</span>`;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const lfl=a=>{const l=a.filter(o=>o.r24>0);const x=S24(l);return x?(S(l)-x)/x*100:null;};
+const medG=a=>Q(a.filter(o=>o.dp!=null).map(o=>o.dp),.5);
+
+/* ---------- фильтры ---------- */
+const st={d:new Set(),g:new Set(),t:new Set(),o:new Set(),s:'all',q:'',dorm:false};
+const FLD={d:'d',g:'g',t:'t',o:'oc'};
+function pass(o,skip){skip=skip||'';
+  for(const k in FLD)if(skip.indexOf(k)<0&&st[k].size&&!st[k].has(o[FLD[k]]))return false;
+  if(st.s==='active'&&o.s!==0)return false;if(st.s==='risk'&&o.s===0)return false;
+  if(st.dorm&&o.dorm)return false;if(st.q&&o.key.indexOf(st.q)<0)return false;return true;}
+const sel=skip=>ALL.filter(o=>pass(o,skip));
+const any=()=>st.d.size||st.g.size||st.t.size||st.o.size||st.s!=='all'||st.q||st.dorm;
+function toggle(k,v){st[k].has(v)?st[k].delete(v):st[k].add(v);if(k==='d')st.o.clear();render();}
+
+$('f-d').innerHTML=DIRS.map((d,i)=>`<button type="button" class="chip" data-fd="${i}" aria-pressed="false">${DSH[i]}</button>`).join('');
+$('f-g').innerHTML=GROUPS.map(g=>`<button type="button" class="chip" data-fg="${g}" aria-pressed="false">${GS[g]} ₽</button>`).join('');
+$('f-d').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle('d',+b.dataset.fd);});
+$('f-g').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle('g',b.dataset.fg);});
+$('f-s').addEventListener('change',e=>{st.s=e.target.value;render();});
+$('f-dorm').addEventListener('change',e=>{st.dorm=e.target.checked;render();});
+let qt;$('f-q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim().toLowerCase();render();},160);});
+function reset(){for(const k in FLD)st[k].clear();st.s='all';st.q='';st.dorm=false;$('f-s').value='all';$('f-q').value='';$('f-dorm').checked=false;render();}
+$('f-reset').addEventListener('click',reset);
+$('ftoggle').addEventListener('click',()=>{const o=!$('fbar').classList.contains('open');$('fbar').classList.toggle('open',o);$('ftoggle').setAttribute('aria-expanded',o);});
+$('sum').addEventListener('click',e=>{const b=e.target.closest('button[data-rm]');if(!b)return;const i=b.dataset.rm.indexOf(':');const k=b.dataset.rm.slice(0,i),v=b.dataset.rm.slice(i+1);
+  if(k==='s'){st.s='all';$('f-s').value='all';}else if(k==='q'){st.q='';$('f-q').value='';}else if(k==='dorm'){st.dorm=false;$('f-dorm').checked=false;}else st[k].delete(k==='d'?+v:v);render();});
+
+/* ---------- подсказки ---------- */
+const tip=$('tip');
+document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(!el||!$('scrim').hidden&&!el.closest('.modal')){tip.hidden=true;return;}tip.innerHTML=el.dataset.tip;tip.hidden=false;
+  const w=tip.offsetWidth,h=tip.offsetHeight;let l=Math.min(Math.max(8,e.clientX+14),innerWidth-w-8),t=e.clientY+16;if(t+h>innerHeight-8)t=e.clientY-h-12;tip.style.left=l+'px';tip.style.top=t+'px';});
+document.addEventListener('scroll',()=>{tip.hidden=true;},{passive:true});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(!el||el.closest('.modal')&&false){tip.hidden=true;return;}tip.innerHTML=el.dataset.tip;tip.hidden=false;
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let l=Math.min(Math.max(8,r.left),innerWidth-w-8),t=r.bottom+8;if(t+h>innerHeight-8)t=r.top-h-8;tip.style.left=l+'px';tip.style.top=t+'px';});
+document.addEventListener('focusout',()=>{tip.hidden=true;});
+
+/* ---------- отрисовка ---------- */
+function render(){
+  const F=sel('');const N=F.length;const R25=S(F),R24=S24(F);const dR=R24?(R25-R24)/R24*100:null;const L=F.filter(o=>o.r24>0);const lf=lfl(F);
+  // панель
+  document.querySelectorAll('[data-fd]').forEach(b=>b.setAttribute('aria-pressed',st.d.has(+b.dataset.fd)));
+  document.querySelectorAll('[data-fg]').forEach(b=>b.setAttribute('aria-pressed',st.g.has(b.dataset.fg)));
+  $('f-reset').disabled=!any();
+  const tags=[];st.d.forEach(d=>tags.push(['d:'+d,DSH[d]]));st.o.forEach(c=>tags.push(['o:'+c,'ОКВЭД '+c+' '+(OKN[c]||'')]));st.g.forEach(g=>tags.push(['g:'+g,GS[g]+' ₽']));st.t.forEach(t=>tags.push(['t:'+t,'Компании: '+TRN[t]]));
+  if(st.s!=='all')tags.push(['s:x',st.s==='active'?'Только действующие':'В ликвидации и др.']);if(st.dorm)tags.push(['dorm:x','Без «спящих» компаний']);if(st.q)tags.push(['q:x','«'+st.q+'»']);
+  $('sum').innerHTML=`<span>Показано: <b>${F0.format(N)}</b> из ${F0.format(ALL.length)} компаний · <b>${bn(R25)} млрд ₽</b></span>`+tags.map(([k,l])=>`<span class="tag">${esc(l)}<button type="button" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">×</button></span>`).join('')+`<span class="hint">Графики кликабельны: клик выбирает, повторный клик снимает</span>`;
+  $('ftoggle').textContent=tags.length?`Фильтры · ${tags.length}`:'Фильтры';
+  $('ms').innerHTML=`<b>${F0.format(N)}</b> компаний · <b>${bn(R25)} млрд ₽</b>`;$('mini-n').textContent=tags.length?' · '+tags.length:'';
+
+  // главное
+  const k10=Math.max(1,Math.round(N*.1)),s10=R25?S(F.slice(0,k10))/R25*100:0;const md=Q(F.map(o=>o.r25),.5),av=N?R25/N:0;
+  const big=L.filter(o=>o.g24==='I'||o.g24==='II'),sml=L.filter(o=>o.g24==='IV'||o.g24==='V');const mB=medG(big),mS=medG(sml);
+  if(!N){$('lead').innerHTML='<p>По выбранным фильтрам компаний нет. Измените фильтры или нажмите «Сбросить».</p>';$('kpis').innerHTML='';}
+  else{
+    const p=[];
+    p.push(`${any()?`Выбранные <b>${F0.format(N)} компаний</b>`:`В 2025 году <b>${F0.format(N)} компаний</b>`} заработали <b>${F2.format(R25/1e6)} млрд ₽</b>`+(dR!=null?` — на <b>${F1.format(Math.abs(dR))}% ${dR>=0?'больше':'меньше'}</b>, чем годом ранее`:'')+(lf!=null&&dR!=null&&Math.abs(lf-dR)>=.5?`. Без компаний, у которых нет данных за 2024 год, рост — <b>${sgn(lf)}</b>.`:'.'));
+    if(big.length>=5&&sml.length>=5){const d=mS-mB;p.push(d>2?`Рост дали малые и средние компании: типичная компания с выручкой до 50 млн ₽ выросла на <b>${sgn(mS)}</b>, а у крупных (больше 100 млн ₽) — <b>${sgn(mB)}</b>.`:d<-2?`Быстрее растут крупные компании: у типичной крупной (больше 100 млн ₽) рост <b>${sgn(mB)}</b>, у малых и средних — <b>${sgn(mS)}</b>.`:`Крупные и малые компании растут примерно одинаково: типичный рост ${sgn(mB)} и ${sgn(mS)}.`);}
+    if(N>=20)p.push(`Выручка распределена очень неравномерно: 10% крупнейших компаний дают <b>${pc(s10)}</b> всех денег, а типичная компания зарабатывает <b>${mt(md)}</b> в год.`);
+    const IC=['<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>','<rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="5" width="4" height="15" rx="1"/><rect x="16" y="14" width="4" height="6" rx="1"/>','<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'];
+    $('lead').innerHTML='<div class="k">Главное</div>'+p.map((x,i)=>`<p><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[i]||IC[0]}</svg></span><span>${x}</span></p>`).join('');
+    const K=[
+      {l:'Выручка за 2025 год',v:money(R25),s:dR!=null?`<b class="${dR>=0?'up':'down'}">${sgn(dR)}</b> к 2024 году (${mt(R24)})`:'нет данных за 2024 год',tip:'Сумма выручки всех выбранных компаний. Изменение — к их же выручке 2024 года; у компаний без данных за 2024 год она считается нулём.'},
+      {l:'Рост на сопоставимой базе',v:[sgn(lf),''],cls:lf==null?'':lf>=0?'up':'down',s:`${F0.format(L.length)} компаний с выручкой в оба года · у типичной из них ${sgn(medG(L))}`,tip:'Изменение выручки только у компаний, у которых есть выручка и за 2024, и за 2025 год. Честнее показывает рост, чем общая сумма.'},
+      {l:'Типичная компания (медиана)',v:money(md),s:`Половина компаний зарабатывает меньше. Средняя — ${mt(av)}${md>0&&av/md>=1.5?`, в ${F1.format(av/md)} раза больше из-за крупных игроков`:''}`,tip:'Медиана: если выстроить компании по выручке, это значение посередине.'},
+      {l:'Доля 10% крупнейших',v:[pc(s10),''],s:`${F0.format(k10)} компаний от всей выручки`,tip:'Какую часть суммарной выручки дают 10% компаний с наибольшей выручкой.'}];
+    $('kpis').innerHTML=K.map(k=>`<div class="kpi" tabindex="0" data-tip="${esc(k.tip)}"><div class="l">${k.l}</div><div class="v${k.cls?' '+k.cls:''}">${k.v[0]}${k.v[1]?`<small>${k.v[1]}</small>`:''}</div><div class="s">${k.s}</div></div>`).join('');
+  }
+
+  // мост
+  const BT=sel('t');const b24=S24(BT),b25=S(BT);const BL=BT.filter(o=>o.r24>0);
+  const up=BL.reduce((s,o)=>s+Math.max(0,o.dv),0),dn=BL.reduce((s,o)=>s+Math.min(0,o.dv),0),nw=S(BT.filter(o=>!(o.r24>0)));
+  const cnt={up:BL.filter(o=>o.dv>0).length,down:BL.filter(o=>o.dv<0).length,new:BT.length-BL.length};
+  const steps=[{n:'Выручка 2024',h:b24,b:0,c:'var(--accent-2)',lab:bn(b24)},{n:'Рост',sub:`${F0.format(cnt.up)} компаний`,h:up,b:b24,c:'var(--up)',k:'up',lab:'+'+bn(up)},{n:'Снижение',sub:`${F0.format(cnt.down)} компаний`,h:-dn,b:b24+up+dn,c:'var(--down)',k:'down',lab:'−'+bn(-dn)},{n:'Нет данных за 2024',sub:`${F0.format(cnt.new)} компаний`,h:nw,b:b24+up+dn,c:'color-mix(in srgb,var(--up) 45%,var(--soft))',k:'new',lab:'+'+bn(nw)},{n:'Выручка 2025',h:b25,b:0,c:'var(--accent)',lab:bn(b25)}];
+  const top=Math.max(b24+up,b25,1)*1.12;
+  $('h-wf').textContent=BT.length?`За год прибавилось ${bn(Math.abs(b25-b24))} млрд ₽: рост у одних компаний на ${bn(up)} млрд перекрыл потери у других на ${bn(-dn)} млрд`:'Нет компаний по выбранным фильтрам';
+  const LV=[b24,b24+up,b24+up+dn,b25];
+  $('wf').innerHTML=steps.map((s,i)=>{const on=!s.k||!st.t.size||st.t.has(s.k);const bt=s.b/top*100,ht=Math.max(.6,s.h/top*100);
+    const inner=`<div class="plot">${i<4?`<span class="cn" style="bottom:${(LV[i]/top*100).toFixed(2)}%"></span>`:''}<div class="bar" style="bottom:${bt}%;height:${ht}%;background:${s.c}"></div><div class="lab" style="bottom:calc(${bt+ht}% + 4px)">${s.lab}</div></div><div class="nm">${s.n}${s.sub?`<small>${s.sub}</small>`:'<small>млрд ₽</small>'}</div>`;
+    return s.k?`<button type="button" class="col${on?'':' dim'}" data-t="${s.k}" aria-pressed="${st.t.has(s.k)}" aria-label="${s.n}: ${s.lab} млрд ₽, ${s.sub}" data-tip="<b>${s.n}</b>: ${s.lab} млрд ₽<br>${s.sub}<br>Нажмите, чтобы показать только их">${inner}</button>`:`<div class="col">${inner}</div>`;}).join('');
+
+  // кто растёт быстрее
+  const SZ=GROUPS.map(g=>{const x=L.filter(o=>o.g24===g);return{g,c:x.length,m:medG(x),t:lfl(x)};}).filter(x=>x.c>=3);
+  const CAP=40;const pos=v=>50+Math.max(-CAP,Math.min(CAP,v))/CAP*50;
+  const bar=(v,cls,col)=>{const w=Math.min(CAP,Math.abs(v))/CAP*50;return`<span class="b ${cls}" style="${v>=0?`left:50%`:`right:50%`};width:${w}%;background:${col}"></span>`+(Math.abs(v)>CAP?`<span class="cap" style="${v>=0?'right:0':'left:0'}">${v>=0?'»':'«'}</span>`:'');};
+  $('sz').innerHTML=SZ.length?SZ.map(x=>`<div class="hr" data-tip="<b>Выручка в 2024: ${GL[x.g]}</b><br>${F0.format(x.c)} компаний<br>Типичная компания: ${sgn(x.m)}<br>Вся группа вместе: ${sgn(x.t)}">
+    <div class="nm">${GS[x.g]} ₽<small>${F0.format(x.c)} компаний</small></div>
+    <div class="dv"><div class="ax">${bar(x.t,'thin','var(--accent-2)')}<span class="dot" style="left:${pos(x.m)}%"></span></div><div class="vv"><b class="${x.m>=0?'up':'down'}">${sgn(x.m)}</b><small>группа ${sgn(x.t)}</small></div></div></div>`).join('')+
+    `<div class="hr" style="padding-block:0"><div></div><div class="scale"><div><span>−${CAP}%</span><span>0</span><span>+${CAP}%</span></div><div></div></div></div>`:'<div class="empty">Мало компаний с данными за оба года</div>';
+  const SZf=SZ.length?SZ[0]:null,SZl=SZ.length?SZ[SZ.length-1]:null;
+  $('h-sz').textContent=SZf&&SZl&&SZf!==SZl?(SZl.m>SZf.m+2?`Малые компании растут быстрее: типичная ${sgn(SZl.m)} против ${sgn(SZf.m)} у самых крупных`:SZf.m>SZl.m+2?`Крупные компании растут быстрее малых: ${sgn(SZf.m)} против ${sgn(SZl.m)}`:'Компании разного размера растут примерно одинаково'):'Недостаточно данных для сравнения';
+  const L2=L;const upG=L2.filter(o=>GROUPS.indexOf(o.g)<GROUPS.indexOf(o.g24)).length,dnG=L2.filter(o=>GROUPS.indexOf(o.g)>GROUPS.indexOf(o.g24)).length;
+  const x100=L2.filter(o=>o.r24<1e5&&o.r25>=1e5).length,y100=L2.filter(o=>o.r24>=1e5&&o.r25<1e5).length;
+  $('sz-c').innerHTML=L2.length?`За год <b>${F0.format(upG)} компаний</b> перешли в группу крупнее, <b>${F0.format(dnG)}</b> — в группу мельче. ${x100?`${F0.format(x100)} компаний впервые превысили 100 млн ₽ выручки`:'Никто не превысил впервые 100 млн ₽'}${y100?`, ${F0.format(y100)} опустились ниже этой отметки.`:'.'}${SZ.some(x=>Math.abs(x.t)>CAP)?' Полосы длиннее ±40% обрезаны (значок «»»).':''}`:'';
+  $('sz-c').hidden=!L2.length;
+
+  // направления: структура
+  const BD=sel('d');const RD=S(BD)||1;
+  const D=DIRS.map((n,i)=>{const xs=BD.filter(o=>o.d===i);return{n,i,c:xs.length,r:S(xs),md:Q(xs.map(o=>o.r25),.5)};}).sort((a,b)=>b.r-a.r);const mxD=D[0].r||1;
+  $('h-dir').textContent=D[0].r?`${D[0].n} — ${pc(D[0].r/RD*100)} выручки`:'Нет выручки по выбранным фильтрам';
+  $('dir').innerHTML=D.map(x=>{const on=!st.d.size||st.d.has(x.i);return`<button type="button" class="hr${on?'':' dim'}" data-d="${x.i}" aria-pressed="${st.d.has(x.i)}" data-tip="<b>${x.n}</b><br>${bn(x.r)} млрд ₽ · ${pc(x.r/RD*100)} выручки<br>${F0.format(x.c)} компаний<br>Медиана: ${mt(x.md)} · средняя: ${x.c?mt(x.r/x.c):'—'}">
+    <div class="nm">${x.n}<small>${F0.format(x.c)} компаний · типичная — ${x.c?mt(x.md):'—'}</small><small>${DDESC[x.i]}</small></div>
+    <div class="track"><div class="fill" style="width:calc((100% - 150px) * ${(x.r/mxD).toFixed(4)})"></div><div class="val"><b>${bn(x.r)} млрд ₽</b><span>${pc(x.r/RD*100)}</span></div></div></button>`;}).join('');
+  if(st.d.size===1){const di=[...st.d][0];const O=sel('o').filter(o=>o.d===di);const RO=S(O)||1;const m=new Map();O.forEach(o=>{const x=m.get(o.oc)||{c:o.oc,r:0,n:0};x.r+=o.r25;x.n++;m.set(o.oc,x);});
+    const ok=[...m.values()].sort((a,b)=>b.r-a.r);const mo=ok.length?ok[0].r:1;
+    $('okv').innerHTML=`<p class="sec-t">Из чего состоит «${DIRS[di]}» <span>· виды деятельности по ОКВЭД, нажмите, чтобы выбрать</span></p><div class="okl">${ok.map(x=>`<button type="button" class="ok${st.o.size&&!st.o.has(x.c)?' dim':''}" data-o="${x.c}" aria-pressed="${st.o.has(x.c)}"><span class="nm"><code>${x.c}</code>${OKN[x.c]||'ОКВЭД '+x.c}</span><span class="vl">${mt(x.r)}<small>${pc(x.r/RO*100)} · ${x.n} комп.</small></span><span class="t"><span style="width:${Math.max(1,x.r/mo*100)}%"></span></span></button>`).join('')}</div>`;}
+  else $('okv').innerHTML=`<p class="callout" style="margin:0">Выберите одно направление, чтобы увидеть, из каких видов деятельности оно состоит. Например, в ИТ-отрасли основная часть выручки — разработка ПО (ОКВЭД 62.01).</p>`;
+
+  // направления: изменение
+  const BC=sel('d');const DC=DIRS.map((n,i)=>{const xs=BC.filter(o=>o.d===i);const l=xs.filter(o=>o.r24>0);return{n,i,c:l.length,t:lfl(xs),m:medG(xs),d:S(l)-S24(l)};}).filter(x=>x.c>=3).sort((a,b)=>b.t-a.t);
+  const CAP2=30;const pos2=v=>50+Math.max(-CAP2,Math.min(CAP2,v))/CAP2*50;
+  $('dch').innerHTML=DC.length?DC.map(x=>{const on=!st.d.size||st.d.has(x.i);const w=Math.min(CAP2,Math.abs(x.t))/CAP2*50;
+    return`<button type="button" class="hr${on?'':' dim'}" data-d="${x.i}" aria-pressed="${st.d.has(x.i)}" data-tip="<b>${x.n}</b><br>Выручка направления: ${sgn(x.t)} (${smt(x.d)})<br>Типичная компания: ${sgn(x.m)}<br>${F0.format(x.c)} компаний с данными за оба года">
+      <div class="nm">${x.n}<small>${smt(x.d)} к 2024</small></div>
+      <div class="dv"><div class="ax"><span class="b" style="${x.t>=0?'left:50%':'right:50%'};width:${w}%;background:var(--${x.t>=0?'up':'down'})"></span>${Math.abs(x.t)>CAP2?`<span class="cap" style="${x.t>=0?'right:0':'left:0'}">${x.t>=0?'»':'«'}</span>`:''}<span class="dot" style="left:${pos2(x.m)}%"></span></div>
+      <div class="vv"><b class="${x.t>=0?'up':'down'}">${sgn(x.t)}</b><small>типичная ${sgn(x.m)}</small></div></div></button>`;}).join('')+`<div class="hr" style="padding-block:0"><div></div><div class="scale"><div><span>−${CAP2}%</span><span>0</span><span>+${CAP2}%</span></div><div></div></div></div>`:'<div class="empty">Мало данных</div>';
+  const gapD=DC.filter(x=>x.t-x.m>8).sort((a,b)=>(b.t-b.m)-(a.t-a.m))[0];const neg=DC.filter(x=>x.t<0&&x.m<0);
+  $('h-dch').textContent=DC.length?(gapD?`${gapD.n}: ${sgn(gapD.t)}, но типичная компания только ${sgn(gapD.m)} — рост дают несколько игроков`:neg.length?`${neg[0].n} снижается: и выручка направления, и типичная компания`:`Сильнее всего выросло направление «${DC[0].n}»: ${sgn(DC[0].t)}`)+(neg.length&&gapD?`. ${neg.map(x=>x.n).join(', ')} — снижение`:''):'Нет данных';
+
+  // крупные и малые
+  const BG=sel('g');const NG=BG.length,RG=S(BG);
+  const G=GROUPS.map((g,i)=>{const xs=BG.filter(o=>o.g===g);return{g,i,c:xs.length,r:S(xs),md:Q(xs.map(o=>o.r25),.5)};});
+  const segs=(key,tot)=>G.map(x=>{if(!x[key])return'';const p=x[key]/tot*100;const on=!st.g.size||st.g.has(x.g);
+    return`<button type="button" class="seg${on?'':' dim'}" data-g="${x.g}" style="flex:${Math.max(p,.5)} 1 0;background:var(--g${x.i+1});color:var(--t${x.i+1})" data-tip="<b>Выручка ${GL[x.g]}</b><br>${F0.format(x.c)} компаний (${pc(x.c/NG*100)})<br>${bn(x.r)} млрд ₽ (${pc(x.r/RG*100)} выручки)<br>В среднем ${mt(x.r/x.c)} на компанию<br>Медиана: ${mt(x.md)}" aria-label="${GL[x.g]}: ${pc(p)}">${p>=7?pc(p):''}</button>`;}).join('');
+  $('con').innerHTML=NG?`<div class="stk-row"><div class="lb">Доля в числе компаний <span>${F0.format(NG)} компаний</span></div><div class="stk-bar">${segs('c',NG)}</div></div><div class="stk-row"><div class="lb">Доля в выручке <span>${bn(RG)} млрд ₽</span></div><div class="stk-bar">${segs('r',RG)}</div></div>`:'<div class="empty">Нет компаний по выбранным фильтрам</div>';
+  $('con-lg').innerHTML=G.map(x=>`<button type="button" class="lg${(!st.g.size||st.g.has(x.g))?'':' dim'}" data-g="${x.g}" aria-pressed="${st.g.has(x.g)}"><i style="background:var(--g${x.i+1})"></i>${GL[x.g]} · ${F0.format(x.c)}</button>`).join('');
+  const bg=G[0].c+G[1].c,bgR=RG?(G[0].r+G[1].r)/RG*100:0;
+  $('h-con').textContent=NG?(bg?`${F0.format(bg)} компаний с выручкой больше 100 млн ₽ дают ${pc(bgR)} выручки`:'В выборке нет компаний с выручкой больше 100 млн ₽'):'Нет компаний по выбранным фильтрам';
+  $('con-c').hidden=!(NG&&bg);
+  if(NG&&bg)$('con-c').innerHTML=`<b>${pc(bg/NG*100)} компаний</b> зарабатывают <b>${pc(bgR)} всех денег</b>.`+(G[4].c?` А ${F0.format(G[4].c)} самых малых компаний (${pc(G[4].c/NG*100)}) вместе дают ${pc(G[4].r/RG*100)} выручки.`:'');
+  const rv=F.map(o=>o.r25);
+  $('ladder').innerHTML=N>=8?`<p class="sec-t">Лестница размеров <span>· выручка 2025 выбранных компаний</span></p><div class="ladder">${[[.25,'Каждая 4-я компания зарабатывает меньше'],[.5,'Половина компаний зарабатывает меньше'],[.75,'3 из 4 компаний зарабатывают меньше'],[.9,'9 из 10 компаний зарабатывают меньше']].map(([p,l])=>{const m=money(Q(rv,p));return`<div class="step"><i style="width:${p*100}%"></i><span>${l}</span><b>${m[0]} <small>${m[1]}</small></b></div>`;}).join('')}</div>`:'';
+
+  // кто двигает рынок
+  const gain=L.filter(o=>o.dv>0).sort((a,b)=>b.dv-a.dv),loss=L.filter(o=>o.dv<0).sort((a,b)=>a.dv-b.dv);
+  const G5=gain.slice(0,5),L5=loss.slice(0,5);const mx=Math.max(G5[0]?G5[0].dv:0,L5[0]?-L5[0].dv:0)||1;
+  const mvRow=(o,i,col)=>`<button type="button" class="tr" data-co="${o.id}"><span class="r">${i+1}</span><span class="n">${esc(o.n)}${flags(o)}<small>${mn(o.r24)} → ${mn(o.r25)} млн ₽ · ${sgn(o.dp)}</small></span><span class="v"><b style="color:var(--${col})">${smt(o.dv)}</b></span><span class="bar"><span style="width:${(Math.abs(o.dv)/mx*100).toFixed(1)}%;background:var(--${col})"></span></span></button>`;
+  const gS=gain.reduce((s,o)=>s+o.dv,0),g5=G5.reduce((s,o)=>s+o.dv,0);
+  $('h-mv').textContent=G5.length?`5 компаний дали ${pc(g5/gS*100)} всего прироста выручки`:'Нет компаний с ростом выручки';
+  $('mv').innerHTML=`<div><p class="sec-t">Прибавили больше всех</p><div class="top">${G5.map((o,i)=>mvRow(o,i,'up')).join('')||'<div class="empty">Нет</div>'}</div></div><div><p class="sec-t">Потеряли больше всех</p><div class="top">${L5.map((o,i)=>mvRow(o,i,'down')).join('')||'<div class="empty">Нет</div>'}</div></div>`;
+
+  // справочник
+  shown=25;$('h-all').textContent=`Все компании · ${F0.format(N)}`;list();
+}
+function flags(o){return(o.s!==0?`<span class="flag risk">${STAT[o.s].toLowerCase()}</span>`:'')+(o.odd?`<span class="flag chk" data-tip="Изменение больше чем в 6 раз или падение больше 95% — возможна ошибка в отчётности">проверить</span>`:'')+(o.dorm?`<span class="flag dorm">без деятельности</span>`:'');}
+function row(o,mx){return`<button type="button" class="tr" data-co="${o.id}"><span class="r">${o.rk}</span><span class="n">${esc(o.n)}${flags(o)}<small>${DIRS[o.d]} · ${GS[o.g]} ₽ · ИНН ${o.inn}</small></span><span class="v"><b>${mn(o.r25)}</b> млн ₽${chg(o.dp)}</span><span class="bar"><span style="width:${(o.r25/mx*100).toFixed(1)}%"></span></span></button>`;}
+let shown=25;
+function list(){const F=sel('');$('lst').innerHTML=F.length?F.slice(0,shown).map(o=>row(o,F[0].r25)).join(''):'<div class="empty">Ничего не найдено</div>';
+  $('more').hidden=F.length<=shown;$('more').textContent=`Показать ещё (осталось ${F0.format(Math.max(0,F.length-shown))})`;}
+$('more').addEventListener('click',()=>{shown+=25;list();});
+
+/* качество данных (по всем данным) */
+(function(){const L=ALL.filter(o=>o.r24>0);const nb=ALL.filter(o=>!(o.r24>0));const dm=ALL.filter(o=>o.dorm);const od=ALL.filter(o=>o.odd);const nr=ALL.filter(o=>!o.inn.startsWith('52'));const rk=ALL.filter(o=>o.s!==0);
+  const it=[
+    [`Рост +${F1.format((S(ALL)-S24(ALL))/S24(ALL)*100)}% включает ${F0.format(nb.length)} компаний без данных за 2024 год`,`Их выручка — ${mt(S(nb))}. На сопоставимой базе (${F0.format(L.length)} компаний) рост ${sgn(lfl(ALL))}. Это не обязательно новые компании: возможно, нет отчётности.`],
+    ['Закрывшиеся компании в данные не попали',`В выборке только компании с выручкой за 2025 год. Те, кто работал в 2024-м и прекратил деятельность, не учтены, поэтому рост, скорее всего, немного завышен.`],
+    [`${F0.format(dm.length)} компаний практически без деятельности`,`Выручка меньше 100 тыс. ₽ за год. Они занижают медиану; их можно скрыть галочкой в фильтрах.`],
+    [`${F0.format(od.length)} компаний с резкими изменениями`,`Выручка выросла больше чем в 6 раз или упала больше чем на 95%. Это может быть реальным событием или ошибкой отчётности — такие компании отмечены «проверить».`],
+    [`${F0.format(rk.length)} компаний не в статусе «действующая»`,`Ликвидация, исключение, банкротство или реорганизация; их выручка — ${mt(S(rk))}.`],
+    [`${F0.format(nr.length)} компаний зарегистрированы вне региона 52`,`ИНН начинается не с 52. Возможно, это филиалы или компании, сменившие регистрацию.`]];
+  $('dq').innerHTML=it.map(([h,t])=>`<div><b>${h}</b>${t}</div>`).join('');})();
+
+/* карточка компании */
+let last=null;
+function openCo(o){if(!o)return;last=document.activeElement;tip.hidden=true;const m=Math.max(o.r25,o.r24||0)||1;
+  $('modal').innerHTML=`<div class="mh"><div><div class="k" style="margin:0">${o.f||'Организация'} · ${STAT[o.s].toLowerCase()}</div><h3 id="m-t">${esc(o.n)}</h3></div><button class="x" type="button" id="m-x" aria-label="Закрыть">×</button></div>
+  <div style="margin-top:14px">
+    <div class="yr"><span>2024</span><span class="t"><span style="width:${o.r24?o.r24/m*100:0}%;background:var(--accent-2)"></span></span><b>${mn(o.r24)} млн ₽</b></div>
+    <div class="yr"><span>2025</span><span class="t"><span style="width:${o.r25/m*100}%;background:var(--accent)"></span></span><b>${mn(o.r25)} млн ₽</b></div>
+    <div style="margin-top:10px;font-size:14px;color:var(--ink-2)">Изменение: ${chg(o.dp).replace('margin-left:8px','')} ${o.dv!=null?smt(o.dv):''}${flags(o)}</div>
+  </div>
+  <dl class="facts">
+    <div><dt>ИНН</dt><dd>${o.inn}</dd></div>
+    <div><dt>Направление</dt><dd>${DIRS[o.d]}</dd></div>
+    <div><dt>ОКВЭД</dt><dd>${o.ok} · ${OKN[o.oc]||'—'}</dd></div>
+    <div><dt>Размер</dt><dd>${o.g24&&o.g24!==o.g?`${GS[o.g24]} → ${GS[o.g]} ₽`:GS[o.g]+' ₽'}</dd></div>
+    <div><dt>Место по выручке</dt><dd>${F0.format(o.rk)} из ${F0.format(ALL.length)}</dd></div>
+    <div><dt>Место в направлении</dt><dd>${F0.format(DRK.get(o.id))} из ${F0.format(DCN[o.d])} · ${pc(o.r25/DTOT[o.d]*100)}</dd></div>
+  </dl>`;
+  $('scrim').hidden=false;$('m-x').focus();$('m-x').onclick=closeCo;}
+function closeCo(){$('scrim').hidden=true;if(last&&last.focus)try{last.focus();}catch(e){}}
+$('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))closeCo();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scrim').hidden)closeCo();});
+
+/* клики по графикам */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-co],button[data-d],button[data-g],button[data-t],button[data-o]');if(!b||b.closest('#fbar')||b.closest('.modal'))return;tip.hidden=true;
+  if(b.dataset.co!=null)openCo(BYID.get(+b.dataset.co));else if(b.dataset.d!=null)toggle('d',+b.dataset.d);else if(b.dataset.g)toggle('g',b.dataset.g);else if(b.dataset.t)toggle('t',b.dataset.t);else if(b.dataset.o)toggle('o',b.dataset.o);});
+
+/* тема */
+const root=document.documentElement;
+function isDark(){const t=root.getAttribute('data-theme');return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
+function label(){$('theme').textContent=isDark()?'Светлая тема':'Тёмная тема';}
+try{const v=localStorage.getItem('ikt-theme2');if(v==='dark'||v==='light')root.setAttribute('data-theme',v);}catch(e){}
+label();$('theme').addEventListener('click',()=>{const v=isDark()?'light':'dark';root.setAttribute('data-theme',v);try{localStorage.setItem('ikt-theme2',v);}catch(e){}label();});
+
+/* стиль оформления: классический или финтех; ссылка с #fintech открывает финтех */
+function setSkin(s,save){const ft=s==='fintech';
+  if(ft)root.setAttribute('data-skin','fintech');else root.removeAttribute('data-skin');
+  document.querySelectorAll('.skin button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===(ft?'fintech':'classic'))));
+  $('theme').hidden=ft;
+  if(save){try{localStorage.setItem('ikt-skin',ft?'fintech':'classic');}catch(e){}
+    try{if(ft&&location.hash!=='#fintech')history.replaceState(null,'','#fintech');else if(!ft&&location.hash==='#fintech')history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
+let sk='classic';try{const v=localStorage.getItem('ikt-skin');if(v==='fintech')sk='fintech';}catch(e){}
+if(location.hash==='#fintech')sk='fintech';
+setSkin(sk,false);
+document.querySelector('.skin').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(b)setSkin(b.dataset.skin,true);});
+window.addEventListener('hashchange',()=>{if(location.hash==='#fintech')setSkin('fintech',false);});
+
+/* мини-панель: появляется, когда фильтры ушли за экран */
+const mini=$('mini');mini.inert=true;
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(window.IntersectionObserver){
+  new IntersectionObserver(([en])=>{const show=!en.isIntersecting&&en.boundingClientRect.top<0;mini.classList.toggle('show',show);mini.inert=!show;mini.setAttribute('aria-hidden',String(!show));}).observe($('fbar'));
+  const links=[...mini.querySelectorAll('nav a')];
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on){const nv=a.parentElement;nv.scrollLeft=a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2;}});});},{rootMargin:'-30% 0px -65% 0px'});
+  links.forEach(a=>{const s=$(a.getAttribute('href').slice(1));if(s)io.observe(s);});
+}
+mini.querySelector('a[href="#all"]').addEventListener('click',()=>{$('all').open=true;});
+$('mini-f').addEventListener('click',()=>{$('fbar').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});if(innerWidth<=720){$('fbar').classList.add('open');$('ftoggle').setAttribute('aria-expanded','true');}});
+
+render();
+})();
+</script>
